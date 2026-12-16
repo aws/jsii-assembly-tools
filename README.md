@@ -47,9 +47,7 @@ The tests update snapshots when you run them locally, so review snapshot changes
 
 All packages are released together and always have the same version.
 
-The test fixtures `jsii-calc`, `@scope/*` and `@fixtures/jsii-calc-bundled` in `fixtures/` are copies of the fixtures in aws/jsii.
-Only the `jsii-reflect` tests use them.
-We plan to replace them with smaller fixtures that only contain what the tests need.
+The `jsii-reflect` tests compile their test packages with jsii at the start of each test run, see `packages/jsii-reflect/test/fixture.ts`.
 
 ## Contributing
 

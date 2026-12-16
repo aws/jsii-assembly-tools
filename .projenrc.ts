@@ -113,12 +113,11 @@ const repo = new yarn.CdkLabsMonorepo({
  * every feature or fix anywhere in the repository releases all packages,
  * and `projenrc/next-version.ts` computes one version for all of them.
  */
-function workspaceProps(name: string, workspaceScope = 'packages') {
-  const repoRoot = path.posix.relative(`${workspaceScope}/${name}`, '.');
+function workspaceProps(name: string) {
+  const repoRoot = path.posix.relative(`packages/${name}`, '.');
   return {
     parent: repo,
     name,
-    workspaceScope,
     authorName: 'Amazon Web Services',
     authorUrl: 'https://aws.amazon.com',
     authorOrganization: true,
@@ -176,209 +175,6 @@ const ooAsciiTree = new yarn.TypeScriptWorkspace({
 });
 
 //////////////////////////////////////////////////////////////////////
-// Fixtures
-
-/**
- * Private test fixtures, compiled with jsii.
- */
-function fixtureProps(name: string) {
-  const { jestOptions: _, ...props } = workspaceProps(name, 'fixtures');
-  return {
-    ...props,
-    private: true,
-    homepage: 'https://github.com/aws/jsii',
-    srcdir: 'lib',
-    libdir: 'lib',
-    eslint: false,
-    prettier: false,
-    jest: false,
-    disableTsconfig: true,
-    devDeps: ['jsii@6.0.1'],
-  } satisfies Partial<yarn.TypeScriptWorkspaceOptions>;
-}
-
-function addFixtureIgnores(fixture: yarn.TypeScriptWorkspace) {
-  fixture.gitignore.addPatterns(
-    '*.js',
-    '*.d.ts',
-    '*.tsbuildinfo',
-    'tsconfig.json',
-    '.jsii',
-    'build/',
-    'dist/',
-  );
-}
-
-const calcBundled = new yarn.TypeScriptWorkspace({
-  ...fixtureProps('@fixtures/jsii-calc-bundled'),
-  entrypoint: 'index.js',
-  devDeps: [],
-});
-calcBundled.compileTask.reset();
-calcBundled.gitignore.addPatterns('!/index.js');
-
-const calcBaseOfBase = new yarn.TypeScriptWorkspace({
-  ...fixtureProps('@scope/jsii-calc-base-of-base'),
-  description: 'An example transitive dependency for jsii-calc.',
-  entrypoint: 'build/lib/index.js',
-  entrypointTypes: 'build/lib/index.d.ts',
-});
-calcBaseOfBase.compileTask.reset('jsii --project-references');
-addFixtureIgnores(calcBaseOfBase);
-calcBaseOfBase.package.addField('jsii', {
-  outdir: 'dist',
-  targets: {
-    go: { moduleName: 'github.com/aws/jsii/jsii-calc/go' },
-    java: {
-      package: 'software.amazon.jsii.tests.calculator.baseofbase',
-      maven: {
-        groupId: 'software.amazon.jsii.tests',
-        artifactId: 'calculator-base-of-base',
-      },
-    },
-    dotnet: {
-      namespace: 'Amazon.JSII.Tests.CalculatorNamespace.BaseOfBaseNamespace',
-      packageId: 'Amazon.JSII.Tests.CalculatorPackageId.BaseOfBasePackageId',
-    },
-    python: {
-      distName: 'scope.jsii-calc-base-of-base',
-      module: 'scope.jsii_calc_base_of_base',
-    },
-  },
-  tsc: { outDir: './build', rootDir: '.', types: [] },
-  versionFormat: 'short',
-  metadata: { jsii: { rosetta: { strict: true } } },
-});
-
-const calcBase = new yarn.TypeScriptWorkspace({
-  ...fixtureProps('@scope/jsii-calc-base'),
-  description: 'An example direct dependency for jsii-calc.',
-  deps: [calcBaseOfBase],
-  peerDeps: [calcBaseOfBase],
-});
-calcBase.compileTask.reset('jsii --project-references');
-addFixtureIgnores(calcBase);
-calcBase.package.addField('jsii', {
-  metadata: {
-    jsii: {
-      pacmak: { hasDefaultInterfaces: false },
-      rosetta: { strict: true },
-    },
-  },
-  outdir: 'dist',
-  targets: {
-    go: { moduleName: 'github.com/aws/jsii/jsii-calc/go', packageName: 'jcb' },
-    java: {
-      package: 'software.amazon.jsii.tests.calculator.base',
-      maven: {
-        groupId: 'software.amazon.jsii.tests',
-        artifactId: 'calculator-base',
-      },
-    },
-    dotnet: {
-      namespace: 'Amazon.JSII.Tests.CalculatorNamespace.BaseNamespace',
-      packageId: 'Amazon.JSII.Tests.CalculatorPackageId.BasePackageId',
-      iconUrl:
-        'https://raw.githubusercontent.com/aws/aws-cdk/main/logo/default-256-dark.png',
-    },
-    python: {
-      distName: 'scope.jsii-calc-base',
-      module: 'scope.jsii_calc_base',
-    },
-  },
-  tsc: { types: [] },
-  versionFormat: 'short',
-});
-
-const calcLib = new yarn.TypeScriptWorkspace({
-  ...fixtureProps('@scope/jsii-calc-lib'),
-  description: 'A simple calcuator library built on JSII.',
-  stability: 'deprecated',
-  entrypoint: 'build/index.js',
-  entrypointTypes: 'build/index.d.ts',
-  deps: [calcBase],
-  peerDeps: [calcBase, calcBaseOfBase],
-});
-calcLib.compileTask.reset(
-  'jsii --project-references --strip-deprecated=deprecated-to-strip.txt',
-);
-addFixtureIgnores(calcLib);
-calcLib.package.addField('deprecated', 'Really just deprecated for shows...');
-calcLib.package.addField('jsii', {
-  outdir: 'dist',
-  targets: {
-    go: {
-      moduleName: 'github.com/aws/jsii/jsii-calc/go',
-      versionSuffix: '-devpreview',
-    },
-    java: {
-      package: 'software.amazon.jsii.tests.calculator.lib',
-      maven: {
-        groupId: 'software.amazon.jsii.tests',
-        artifactId: 'calculator-lib',
-        versionSuffix: '.DEVPREVIEW',
-      },
-    },
-    dotnet: {
-      namespace: 'Amazon.JSII.Tests.CalculatorNamespace.LibNamespace',
-      packageId: 'Amazon.JSII.Tests.CalculatorPackageId.LibPackageId',
-      versionSuffix: '-devpreview',
-    },
-    python: { distName: 'scope.jsii-calc-lib', module: 'scope.jsii_calc_lib' },
-  },
-  tsc: { outDir: 'build', sourceMap: false, types: [] },
-  versionFormat: 'short',
-  metadata: { jsii: { rosetta: { strict: true } } },
-});
-
-const calc = new yarn.TypeScriptWorkspace({
-  ...fixtureProps('jsii-calc'),
-  description: 'A simple calcuator built on JSII.',
-  stability: 'stable',
-  keywords: ['aws', 'jsii', 'test'],
-  bin: { calc: 'bin/run' },
-  deps: [calcBase, calcLib],
-  peerDeps: [calcBase, calcLib],
-  bundledDeps: [calcBundled.name],
-});
-calc.compileTask.reset(
-  'jsii --project-references --silence-warnings reserved-word',
-);
-addFixtureIgnores(calc);
-calc.package.addField('jsii', {
-  outdir: 'dist',
-  targets: {
-    go: { moduleName: 'github.com/aws/jsii/jsii-calc/go' },
-    java: {
-      package: 'software.amazon.jsii.tests.calculator',
-      maven: {
-        groupId: 'software.amazon.jsii.tests',
-        artifactId: 'calculator',
-      },
-    },
-    dotnet: {
-      namespace: 'Amazon.JSII.Tests.CalculatorNamespace',
-      packageId: 'Amazon.JSII.Tests.CalculatorPackageId',
-      iconUrl:
-        'https://sdk-for-net.amazonwebservices.com/images/AWSLogo128x128.png',
-    },
-    python: {
-      distName: 'jsii-calc',
-      module: 'jsii_calc',
-      classifiers: ['Test :: Classifier :: Is Dummy'],
-    },
-  },
-  tsc: { types: ['node'] },
-  metadata: {
-    'jsii:boolean': true,
-    'jsii:number': 1337,
-    'jsii:object': { string: 'yes!' },
-    jsii: { rosetta: { strict: true } },
-  },
-  versionFormat: 'short',
-});
-
-//////////////////////////////////////////////////////////////////////
 // Packages that depend on other packages
 
 const reflect = new yarn.TypeScriptWorkspace({
@@ -392,15 +188,7 @@ const reflect = new yarn.TypeScriptWorkspace({
     'fs-extra@^10.1.0',
     'yargs@^17.7.3',
   ],
-  // The fixtures are referenced by name, so their jsii-generated tsconfig is not a project reference
-  devDeps: [
-    '@types/fs-extra@^9.0.13',
-    '@types/yargs@^17.0.33',
-    'jsii@^6.0.1',
-    `${calc.name}@^0.0.0`,
-    `${calcLib.name}@^0.0.0`,
-  ],
-  excludeDepsFromUpgrade: [calc.name, calcLib.name],
+  devDeps: ['@types/fs-extra@^9.0.13', '@types/yargs@^17.0.33', 'jsii@^6.0.1'],
   tsconfig: {
     compilerOptions: {
       ...TS_COMPILER_OPTIONS,
@@ -411,6 +199,9 @@ const reflect = new yarn.TypeScriptWorkspace({
     ...workspaceProps('jsii-reflect').jestOptions,
     jestConfig: {
       coverageThreshold: { branches: 39, statements: 54 },
+      // Compiles the test fixtures once per test run
+      globalSetup: '<rootDir>/test/global-setup.ts',
+      globalTeardown: '<rootDir>/test/global-teardown.ts',
     },
   },
 });

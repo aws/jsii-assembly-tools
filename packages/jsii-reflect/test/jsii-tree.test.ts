@@ -2,6 +2,8 @@ import * as childProcess from 'child_process';
 import * as path from 'path';
 import { promisify } from 'util';
 
+import { fixtureDir } from './fixture';
+
 const exec = promisify(childProcess.exec);
 
 test('jsii-tree', () => expect(jsiiTree()).resolves.toMatchSnapshot());
@@ -28,7 +30,7 @@ async function jsiiTree(...args: string[]) {
     path.join(__dirname, '..', 'bin', 'jsii-tree'),
     ...args,
     '--no-colors',
-    path.dirname(require.resolve('jsii-calc/package.json')),
+    fixtureDir('jsii-calc'),
   ].join(' ');
 
   const { stdout, stderr } = await exec(command);

@@ -1,14 +1,14 @@
-import { dirname } from 'path';
 import { Printer } from 'oo-ascii-tree';
 
 import { TEST_FEATURES } from './features';
+import { fixtureDir } from './fixture';
 import { TypeSystemTree } from '../src/tree';
 import { TypeSystem } from '../src/type-system';
 
 const typeSystem = new TypeSystem();
 
 beforeAll(() =>
-  typeSystem.loadModule(dirname(require.resolve('jsii-calc/package.json')), {
+  typeSystem.loadModule(fixtureDir('jsii-calc'), {
     supportedFeatures: TEST_FEATURES,
   }),
 );

@@ -50,21 +50,6 @@
       "path": "packages/oo-ascii-tree"
     },
     {
-      "path": "fixtures/@fixtures/jsii-calc-bundled"
-    },
-    {
-      "path": "fixtures/@scope/jsii-calc-base-of-base"
-    },
-    {
-      "path": "fixtures/@scope/jsii-calc-base"
-    },
-    {
-      "path": "fixtures/@scope/jsii-calc-lib"
-    },
-    {
-      "path": "fixtures/jsii-calc"
-    },
-    {
       "path": "packages/jsii-reflect"
     },
     {

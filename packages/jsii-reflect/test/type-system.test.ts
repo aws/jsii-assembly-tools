@@ -1,16 +1,16 @@
-import * as path from 'path';
 import * as spec from '@jsii/spec';
 import { Stability } from '@jsii/spec';
 
 import { TypeSystem } from '../src';
 import { TEST_FEATURES } from './features';
+import { fixtureDir } from './fixture';
 import { typeSystemFromSource, assemblyFromSource } from './util';
 
 let typesys: TypeSystem;
 
 beforeAll(async () => {
   typesys = new TypeSystem();
-  await typesys.loadModule(resolveModuleDir('jsii-calc'), {
+  await typesys.loadModule(fixtureDir('jsii-calc'), {
     supportedFeatures: TEST_FEATURES,
   });
 });
@@ -50,7 +50,7 @@ test('"roots" is a list of the directly loaded assemblies', async () => {
   expect(typesys.roots[0]).toBe(typesys.findAssembly('jsii-calc'));
 
   // now load another assembliy directly
-  await typesys.load(resolveModuleDir('@scope/jsii-calc-lib'));
+  await typesys.load(fixtureDir('@scope/jsii-calc-lib'));
   return expect(typesys.roots.length).toBe(2);
 });
 
@@ -433,7 +433,3 @@ test('Assembly allTypes includes submodule types', () => {
 
   expect(asm.allTypes.map((t) => t.fqn)).toEqual(['testpkg.submod.Foo']);
 });
-
-function resolveModuleDir(name: string) {
-  return path.dirname(require.resolve(`${name}/package.json`));
-}

@@ -1,5 +1,4 @@
-import * as path from 'path';
-
+import { fixtureDir } from './fixture';
 import {
   jsiiQuery,
   JsiiQueryOptions,
@@ -65,7 +64,7 @@ describe('Predicate', () => {
 describe('filtering', () => {
   test('empty filter returns everything', async () => {
     const result = await query([], 'members');
-    expect(result.length).toBeGreaterThan(700);
+    expect(result.length).toBeGreaterThan(70);
     expect(result).toContainEqual(
       'readonly jsii-calc.ExportedBaseClass#success: boolean',
     );
@@ -129,10 +128,8 @@ async function query(
   exp: JsiiQueryOptions['expressions'],
   what: 'members' | 'types' | 'all' = 'all',
 ): Promise<string[]> {
-  const jsiiCalcDir = path.dirname(require.resolve('jsii-calc/package.json'));
-
   const result = await jsiiQuery({
-    fileName: jsiiCalcDir,
+    fileName: fixtureDir('jsii-calc'),
     expressions: exp,
     returnMembers: what !== 'types',
     returnTypes: what !== 'members',
