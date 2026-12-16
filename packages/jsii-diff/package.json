@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@types/fs-extra": "^9.0.13",
-    "@types/jest": "^30.0.0",
+    "@types/jest": "^30",
     "@types/node": "^22",
     "@types/tar-fs": "^2.0.4",
     "@types/yargs": "^17.0.33",
@@ -54,7 +54,7 @@
     "nx": "^24.1.1",
     "prettier": "^3.10.3",
     "projen": "^0.105.0",
-    "ts-jest": "^29.4.15",
+    "ts-jest": "^29",
     "typescript": "6.x"
   },
   "dependencies": {

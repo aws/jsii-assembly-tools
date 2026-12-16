@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@jest/globals": "^30.5.2",
-    "@types/jest": "^30.0.0",
+    "@types/jest": "^30",
     "@types/node": "^22",
     "@types/yargs": "^17.0.33",
     "@typescript-eslint/eslint-plugin": "^8",
@@ -52,7 +52,7 @@
     "nx": "^24.1.1",
     "prettier": "^3.10.3",
     "projen": "^0.105.0",
-    "ts-jest": "^29.4.15",
+    "ts-jest": "^29",
     "typescript": "6.x"
   },
   "dependencies": {

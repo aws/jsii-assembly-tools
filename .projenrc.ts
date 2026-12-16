@@ -42,9 +42,10 @@ const repo = new yarn.CdkLabsMonorepo({
     'semver',
     '@types/semver',
     'tsx',
+    // Same ranges as the workspaces get from `jestVersion`, so the consistent-versions constraint agrees with projen
     'jest@^30',
-    '@types/jest',
-    'ts-jest',
+    '@types/jest@^30',
+    'ts-jest@^29',
     'eslint@^9',
   ],
 

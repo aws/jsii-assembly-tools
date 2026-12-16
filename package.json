@@ -20,7 +20,7 @@
     "projen": "projen"
   },
   "devDependencies": {
-    "@types/jest": "^30.0.0",
+    "@types/jest": "^30",
     "@types/node": "^22",
     "@types/semver": "^7",
     "@yarnpkg/types": "^4.0.1",
@@ -34,7 +34,7 @@
     "prettier": "^3.10.3",
     "projen": "^0.105.0",
     "semver": "^7",
-    "ts-jest": "^29.4.15",
+    "ts-jest": "^29",
     "tsx": "^4",
     "typescript": "6.x"
   },
