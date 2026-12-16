@@ -1,6 +1,6 @@
+import * as path from 'path';
 import * as spec from '@jsii/spec';
 import { Stability } from '@jsii/spec';
-import * as path from 'path';
 
 import { TypeSystem } from '../src';
 import { TEST_FEATURES } from './features';

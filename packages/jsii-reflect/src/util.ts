@@ -1,5 +1,5 @@
-import * as fs from 'fs-extra';
 import * as path from 'path';
+import * as fs from 'fs-extra';
 
 /**
  * Find the directory that contains a given dependency, identified by its 'package.json', from a starting search directory

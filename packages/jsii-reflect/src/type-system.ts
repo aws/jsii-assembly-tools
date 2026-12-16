@@ -1,10 +1,10 @@
+import * as path from 'path';
 import {
   findAssemblyFile,
   JsiiFeature,
   loadAssemblyFromFile,
 } from '@jsii/spec';
 import * as fs from 'fs-extra';
-import * as path from 'path';
 
 import { Assembly } from './assembly';
 import { ClassType } from './class';

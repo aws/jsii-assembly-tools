@@ -1,5 +1,5 @@
-import { Printer } from 'oo-ascii-tree';
 import { dirname } from 'path';
+import { Printer } from 'oo-ascii-tree';
 
 import { TEST_FEATURES } from './features';
 import { TypeSystemTree } from '../src/tree';

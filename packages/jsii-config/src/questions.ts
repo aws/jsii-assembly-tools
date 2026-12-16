@@ -1,5 +1,5 @@
-import { Separator } from '@inquirer/prompts';
 import * as path from 'path';
+import { Separator } from '@inquirer/prompts';
 
 import schema, {
   ConfigPromptsSchema,

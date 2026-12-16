@@ -1,9 +1,9 @@
 import * as childProcess from 'child_process';
-import * as fs from 'fs-extra';
-import * as log4js from 'log4js';
 import * as os from 'os';
 import * as path from 'path';
 import * as util from 'util';
+import * as fs from 'fs-extra';
+import * as log4js from 'log4js';
 
 const LOG = log4js.getLogger('jsii-diff');
 

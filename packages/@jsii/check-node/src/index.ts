@@ -1,6 +1,6 @@
-import { Chalk, bgYellow, bgYellowBright, bgRed } from 'chalk';
 import { error } from 'console';
 import { version } from 'process';
+import { Chalk, bgYellow, bgYellowBright, bgRed } from 'chalk';
 
 import { NodeRelease } from './constants';
 
@@ -35,13 +35,14 @@ export function checkNode(envPrefix = 'JSII'): void {
     }
   } else if (knownBroken) {
     const silenceVariable = `${envPrefix}_SILENCE_WARNING_KNOWN_BROKEN_NODE_VERSION`;
-    if (!process.env[silenceVariable])
+    if (!process.env[silenceVariable]) {
       veryVisibleMessage(
         bgRed.white.bold,
         `Node ${version} is unsupported and has known compatibility issues with this software.`,
         defaultCallToAction,
         silenceVariable,
       );
+    }
   } else if (!nodeRelease || nodeRelease.untested) {
     const silenceVariable = `${envPrefix}_SILENCE_WARNING_UNTESTED_NODE_VERSION`;
     if (!process.env[silenceVariable]) {
