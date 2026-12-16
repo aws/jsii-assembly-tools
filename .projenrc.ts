@@ -54,6 +54,8 @@ const repo = new yarn.CdkLabsMonorepo({
     releaseTrigger: pj.release.ReleaseTrigger.workflowDispatch(),
   },
   npmTrustedPublishing: true,
+  // The publish jobs run in this GitHub environment, which npm trusted publishing is bound to
+  releaseEnvironment: 'release',
 
   depsUpgradeOptions: {
     workflowOptions: {

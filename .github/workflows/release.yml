@@ -267,6 +267,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-spec_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -301,6 +302,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-spec_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -352,6 +354,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-check-node_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -386,6 +389,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-check-node_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -437,6 +441,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.oo-ascii-tree_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -471,6 +476,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.oo-ascii-tree_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -522,6 +528,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-reflect_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -560,6 +567,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-reflect_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -611,6 +619,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-diff_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -649,6 +658,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-diff_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -700,6 +710,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-config_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
@@ -737,6 +748,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    environment: release
     if: ${{ !cancelled() && !failure() && needs.jsii-config_release.result == 'success' }}
     steps:
       - uses: actions/setup-node@v7.2.0
