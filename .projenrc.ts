@@ -64,6 +64,10 @@ const repo = new yarn.CdkLabsMonorepo({
   },
 
   githubOptions: {
+    projenCredentials: pj.github.GithubCredentials.fromPersonalAccessToken({
+      secret: 'PROJEN_GITHUB_TOKEN',
+      environment: 'automation',
+    }),
     pullRequestLintOptions: {
       contributorStatement:
         'By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license',
@@ -239,6 +243,12 @@ config.tryRemoveFile('.eslintrc.js');
 // The root fmt task lints the projenrc files with the legacy .eslintrc.json config
 // https://github.com/cdklabs/cdklabs-projen-project-types/issues/1006
 repo.tasks.tryFind('fmt')?.env('ESLINT_USE_FLAT_CONFIG', 'false');
+
+// CdkLabsMonorepo creates the auto-queue workflow with its own credentials, which ignore projenCredentials.
+// Run it in the same environment, so PROJEN_GITHUB_TOKEN only needs to exist there.
+repo.github
+  ?.tryFindWorkflow('auto-queue')
+  ?.file?.addOverride('jobs.enableAutoQueue.environment', 'automation');
 
 // The same Node types everywhere, matching the oldest supported Node version
 [repo, ...repo.subprojects].forEach((p) => p.addDevDeps('@types/node@^22'));

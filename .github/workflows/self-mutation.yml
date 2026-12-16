@@ -27,6 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
+    environment: automation
     if: needs.check.outputs.has_patch == 'true'
     steps:
       - name: Download patch
