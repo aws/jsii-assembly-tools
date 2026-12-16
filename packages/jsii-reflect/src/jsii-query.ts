@@ -26,7 +26,7 @@ import {
   Property,
   Type,
   TypeSystem,
-} from '../lib';
+} from '.';
 import { HierarchicalElement, HierarchicalSet } from './hierarchical-set';
 
 const JSII_TREE_SUPPORTED_FEATURES: spec.JsiiFeature[] = [

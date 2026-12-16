@@ -1,2 +1,2 @@
 #!/usr/bin/env node
-require('../lib/bin/jsii-config.js');
+import '../lib/bin/jsii-config.js';

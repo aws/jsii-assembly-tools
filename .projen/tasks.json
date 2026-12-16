@@ -1,0 +1,214 @@
+{
+  "manifestVersion": 3,
+  "env": {
+    "PATH": "$(yarn exec node --print process.env.PATH)"
+  },
+  "tasks": {
+    "build": {
+      "name": "build",
+      "steps": [
+        {
+          "spawn": "default"
+        },
+        {
+          "spawn": "fmt"
+        },
+        {
+          "exec": "nx run-many -t build"
+        }
+      ]
+    },
+    "clobber": {
+      "name": "clobber",
+      "description": "hard resets to HEAD of origin and cleans the local repo",
+      "env": {
+        "BRANCH": "$(git branch --show-current)",
+        "HEAD_COMMIT": "$(git rev-parse --short HEAD)"
+      },
+      "steps": [
+        {
+          "exec": "git checkout -B \"scratch-$HEAD_COMMIT\"",
+          "name": "save current HEAD in a \"scratch-<commit>\" branch"
+        },
+        {
+          "exec": "git checkout \"$BRANCH\""
+        },
+        {
+          "execArgs": [
+            "git",
+            "fetch",
+            "origin"
+          ],
+          "name": "fetch latest changes from origin"
+        },
+        {
+          "exec": "git reset --hard \"origin/$BRANCH\"",
+          "name": "hard reset to origin commit"
+        },
+        {
+          "execArgs": [
+            "git",
+            "clean",
+            "-fdx"
+          ],
+          "name": "clean all untracked files"
+        },
+        {
+          "say": "ready to rock! (unpushed commits are under a \"scratch-<commit>\" branch)"
+        }
+      ],
+      "condition": "git diff --exit-code > /dev/null"
+    },
+    "compile": {
+      "name": "compile",
+      "description": "Only compile",
+      "steps": [
+        {
+          "exec": "yarn workspaces foreach --all --exclude . --topological-dev run compile"
+        }
+      ]
+    },
+    "default": {
+      "name": "default",
+      "description": "Synthesize project files",
+      "steps": [
+        {
+          "execArgs": [
+            "tsc",
+            "--noEmit",
+            "-p",
+            "projenrc/tsconfig.json"
+          ],
+          "name": "typecheck"
+        },
+        {
+          "execArgs": [
+            "tsx",
+            "--tsconfig",
+            "projenrc/tsconfig.json",
+            ".projenrc.ts"
+          ]
+        },
+        {
+          "exec": "yarn constraints --fix"
+        }
+      ]
+    },
+    "fmt": {
+      "name": "fmt",
+      "env": {
+        "ESLINT_USE_FLAT_CONFIG": "false"
+      },
+      "steps": [
+        {
+          "exec": "eslint --ext .ts --fix --no-error-on-unmatched-pattern projenrc .projenrc.ts"
+        }
+      ]
+    },
+    "install": {
+      "name": "install",
+      "description": "Install project dependencies and update lockfile (non-frozen)",
+      "steps": [
+        {
+          "exec": "yarn install --no-immutable"
+        }
+      ]
+    },
+    "install:ci": {
+      "name": "install:ci",
+      "description": "Install project dependencies using frozen lockfile",
+      "steps": [
+        {
+          "exec": "yarn install --immutable"
+        }
+      ]
+    },
+    "package": {
+      "name": "package",
+      "description": "Creates the distribution package",
+      "steps": [
+        {
+          "exec": "yarn workspaces foreach --all --exclude . --topological-dev run package"
+        }
+      ]
+    },
+    "post-upgrade": {
+      "name": "post-upgrade",
+      "description": "Runs after upgrading dependencies"
+    },
+    "release": {
+      "name": "release",
+      "description": "Prepare a release from all monorepo packages",
+      "env": {
+        "RELEASE": "true",
+        "MAJOR": "1",
+        "NX_SKIP_NX_CACHE": "true"
+      },
+      "steps": [
+        {
+          "exec": "yarn workspaces foreach --all --exclude . --topological-dev run shx rm -rf dist"
+        },
+        {
+          "exec": "yarn workspaces foreach --all --exclude . --topological-dev run bump"
+        },
+        {
+          "exec": "nx run-many -t build"
+        },
+        {
+          "exec": "yarn workspaces foreach --all --exclude . --topological-dev run unbump"
+        },
+        {
+          "exec": "git diff --ignore-space-at-eol --exit-code"
+        }
+      ]
+    },
+    "run": {
+      "name": "run",
+      "steps": [
+        {
+          "exec": "yarn workspaces foreach --all --exclude . --topological-dev run",
+          "receiveArgs": true
+        }
+      ]
+    },
+    "test": {
+      "name": "test",
+      "description": "Run tests",
+      "steps": [
+        {
+          "exec": "yarn workspaces foreach --all --exclude . --topological-dev run test"
+        }
+      ]
+    },
+    "upgrade": {
+      "name": "upgrade",
+      "description": "Upgrade dependencies in all workspaces",
+      "env": {
+        "CI": "0",
+        "YARN_ENABLE_IMMUTABLE_INSTALLS": "false",
+        "YARN_NPM_MINIMAL_AGE_GATE": "4320"
+      },
+      "steps": [
+        {
+          "exec": "yarn dlx npm-check-updates@20 --dep=dev,optional,peer,prod,bundle --upgrade --target=minor --cooldown=3"
+        },
+        {
+          "exec": "yarn workspaces foreach --all --exclude . --topological-dev run check-for-updates"
+        },
+        {
+          "exec": "yarn install"
+        },
+        {
+          "exec": "yarn up"
+        },
+        {
+          "spawn": "default"
+        },
+        {
+          "spawn": "post-upgrade"
+        }
+      ]
+    }
+  },
+  "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run \"yarn projen\"."
+}

@@ -30,20 +30,24 @@ The documentation for jsii is at <https://aws.github.io/jsii>.
 
 ## Development
 
-This repository is a Yarn 4 workspace, and Lerna runs the build.
+This repository is a Yarn 4 workspace managed by [projen](https://projen.io), and Nx runs the build.
+The project configuration lives in `.projenrc.ts`.
+Don't edit generated files such as `package.json` or `tsconfig.json` by hand; change `.projenrc.ts` and run `yarn projen` instead.
+
 Enable Corepack so the right Yarn version is used:
 
 ```console
 corepack enable
 yarn install
 yarn build
-yarn test
 ```
 
 You can also build and test a single package from its directory, for example `cd packages/jsii-reflect && yarn test`.
-Run `yarn test:update` to update snapshots after an intended change.
+The tests update snapshots when you run them locally, so review snapshot changes before you commit them.
 
-The test fixtures `jsii-calc`, `@scope/*` and `@fixtures/jsii-calc-bundled` are copies of the fixtures in aws/jsii.
+All packages are released together and always have the same version.
+
+The test fixtures `jsii-calc`, `@scope/*` and `@fixtures/jsii-calc-bundled` in `fixtures/` are copies of the fixtures in aws/jsii.
 Only the `jsii-reflect` tests use them.
 We plan to replace them with smaller fixtures that only contain what the tests need.
 
