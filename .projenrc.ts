@@ -246,6 +246,7 @@ repo.tasks.tryFind('fmt')?.env('ESLINT_USE_FLAT_CONFIG', 'false');
 
 // CdkLabsMonorepo creates the auto-queue workflow with its own credentials, which ignore projenCredentials.
 // Run it in the same environment, so PROJEN_GITHUB_TOKEN only needs to exist there.
+// https://github.com/cdklabs/cdklabs-projen-project-types/issues/1009
 repo.github
   ?.tryFindWorkflow('auto-queue')
   ?.file?.addOverride('jobs.enableAutoQueue.environment', 'automation');
