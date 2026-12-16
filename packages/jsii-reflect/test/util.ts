@@ -1,6 +1,6 @@
 import { sourceToAssemblyHelper, MultipleSourceFiles, PackageInfo } from 'jsii';
 
-import { Assembly, TypeSystem } from '../lib';
+import { Assembly, TypeSystem } from '../src';
 
 export function typeSystemFromSource(
   source: string | MultipleSourceFiles,

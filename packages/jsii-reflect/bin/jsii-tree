@@ -1,2 +1,2 @@
 #!/usr/bin/env node
-require('./jsii-tree.js');
+require('../lib/bin/jsii-tree.js');

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'fs';
 import { resolve } from 'path';
 
-import { validateAssembly } from './validate-assembly';
+import { validateAssembly } from '../src/validate-assembly';
 
 test('rejects invalid assembly', () =>
   expect(() => validateAssembly({})).toThrowErrorMatchingInlineSnapshot(`

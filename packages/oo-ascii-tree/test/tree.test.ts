@@ -1,7 +1,7 @@
 import { promises as fs } from 'fs';
 import * as path from 'path';
 
-import { AsciiTree } from './ascii-tree';
+import { AsciiTree } from '../src/ascii-tree';
 
 test('big tree', async () => {
   const tree = new AsciiTree(

@@ -2,8 +2,8 @@ import { Printer } from 'oo-ascii-tree';
 import { dirname } from 'path';
 
 import { TEST_FEATURES } from './features';
-import { TypeSystemTree } from '../lib/tree';
-import { TypeSystem } from '../lib/type-system';
+import { TypeSystemTree } from '../src/tree';
+import { TypeSystem } from '../src/type-system';
 
 const typeSystem = new TypeSystem();
 

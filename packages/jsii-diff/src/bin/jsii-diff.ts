@@ -6,7 +6,7 @@ import * as reflect from 'jsii-reflect';
 import * as log4js from 'log4js';
 import * as yargs from 'yargs';
 
-import { compareAssemblies } from '../lib';
+import { compareAssemblies } from '..';
 import {
   classifyDiagnostics,
   treatAsError,
@@ -14,13 +14,13 @@ import {
   hasErrors,
   ErrorClass,
   ERROR_CLASSES,
-} from '../lib/diagnostics';
+} from '../diagnostics';
 import {
   DownloadFailure,
   downloadNpmPackage,
   showDownloadFailure,
-} from '../lib/util';
-import { VERSION } from '../lib/version';
+} from '../util';
+import { VERSION } from '../version';
 
 const LOG = log4js.getLogger('jsii-diff');
 

@@ -4,7 +4,7 @@ import * as spec from '@jsii/spec';
 import * as chalk from 'chalk';
 import * as yargs from 'yargs';
 
-import { TypeSystem, TypeSystemTree } from '../lib';
+import { TypeSystem, TypeSystemTree } from '..';
 
 const JSII_TREE_SUPPORTED_FEATURES: spec.JsiiFeature[] = [
   'intersection-types',

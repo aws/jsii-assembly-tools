@@ -5,7 +5,7 @@ import { promisify } from 'util';
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
-import jsiiConfig from '../lib/index.ts';
+import jsiiConfig from '../index.ts';
 
 const writeFilePromise = promisify(writeFile);
 /*

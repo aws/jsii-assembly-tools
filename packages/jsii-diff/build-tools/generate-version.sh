@@ -10,7 +10,7 @@ fi
 
 VERSION=$(node -p "require('./package.json').version.replace(/\\+[0-9a-f]+\$/, '')")
 
-cat > lib/version.ts <<HERE
+cat > src/version.ts <<HERE
 // Generated at $(date -u +"%Y-%m-%dT%H:%M:%SZ") by generate.sh
 
 /** The qualified version number for this JSII compiler. */

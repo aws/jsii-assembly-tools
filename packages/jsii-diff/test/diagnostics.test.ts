@@ -8,7 +8,7 @@ import {
   onlyErrors,
   onlyWarnings,
   ErrorClass,
-} from '../lib/diagnostics';
+} from '../src/diagnostics';
 
 // ----------------------------------------------------------------------
 test('experimental stability violations lead to warnings', () => {

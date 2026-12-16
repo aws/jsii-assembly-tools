@@ -1,4 +1,4 @@
-import { NodeRelease } from './constants';
+import { NodeRelease } from '../src/constants';
 
 // Fail the build when our current Node version has been EOL too long.
 //

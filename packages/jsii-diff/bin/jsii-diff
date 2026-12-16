@@ -1,2 +1,2 @@
 #!/usr/bin/env node
-require('./jsii-diff.js');
+require('../lib/bin/jsii-diff.js');

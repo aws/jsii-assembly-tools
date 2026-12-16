@@ -1,5 +1,5 @@
-import * as spec from './assembly';
-import { NameTree } from './name-tree';
+import * as spec from '../src/assembly';
+import { NameTree } from '../src/name-tree';
 
 const assemblyName = '@foo/bar';
 

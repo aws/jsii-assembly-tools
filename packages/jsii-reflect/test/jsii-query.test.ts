@@ -6,7 +6,7 @@ import {
   parseExpression,
   Predicate,
   renderElement,
-} from '../lib/jsii-query';
+} from '../src/jsii-query';
 
 describe('parseExpression', () => {
   test('+', () => {

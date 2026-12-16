@@ -8,7 +8,7 @@ import {
   parseExpression,
   renderDocs,
   renderElement,
-} from '../lib/jsii-query';
+} from '../jsii-query';
 
 async function main() {
   const argv = await yargs

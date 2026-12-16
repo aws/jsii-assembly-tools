@@ -1,8 +1,8 @@
 import { MultipleSourceFiles, sourceToAssemblyHelper } from 'jsii';
 import * as reflect from 'jsii-reflect';
 
-import { compareAssemblies } from '../lib';
-import { ComparisonOptions, Mismatches } from '../lib/types';
+import { compareAssemblies } from '../src';
+import { ComparisonOptions, Mismatches } from '../src/types';
 
 export function expectNoError(
   original: string | MultipleSourceFiles,

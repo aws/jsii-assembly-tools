@@ -8,14 +8,14 @@ import {
   SPEC_FILE_NAME_COMPRESSED,
   Assembly,
   SchemaVersion,
-} from './assembly';
+} from '../src/assembly';
 import {
   loadAssemblyFromPath,
   findAssemblyFile,
   writeAssembly,
   loadAssemblyFromBuffer,
-} from './assembly-utils';
-import { AssemblyRedirect } from './redirect';
+} from '../src/assembly-utils';
+import { AssemblyRedirect } from '../src/redirect';
 
 const TEST_ASSEMBLY: Assembly = {
   schema: SchemaVersion.LATEST,

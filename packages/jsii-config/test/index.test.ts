@@ -27,8 +27,8 @@ jest.unstable_mockModule('@inquirer/prompts', () => {
   };
 });
 
-const { default: jsiiConfig } = await import('../lib/index.ts');
-const { default: getQuestions } = await import('../lib/questions.ts');
+const { default: jsiiConfig } = await import('../src/index.ts');
+const { default: getQuestions } = await import('../src/questions.ts');
 const prompts = await import('@inquirer/prompts');
 
 // Mock individual @inquirer/prompts functions

@@ -1,2 +1,2 @@
 #!/usr/bin/env node
-require('./jsii-query.js');
+require('../lib/bin/jsii-query.js');

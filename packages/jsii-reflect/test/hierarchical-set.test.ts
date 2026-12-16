@@ -1,4 +1,4 @@
-import { HierarchicalSet } from '../lib/hierarchical-set';
+import { HierarchicalSet } from '../src/hierarchical-set';
 
 test('empty set', () => {
   expect(Array.from(new HierarchicalSet())).toEqual([]);

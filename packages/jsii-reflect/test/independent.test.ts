@@ -1,4 +1,4 @@
-import * as reflect from '../lib';
+import * as reflect from '../src';
 import { assemblyFromSource } from './util';
 
 test('get full github source location for a class or method', () => {

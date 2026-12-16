@@ -1,5 +1,5 @@
-import { TypeSystem } from '../lib';
-import { memoized, memoizedWhenLocked } from '../lib/_memoized';
+import { TypeSystem } from '../src';
+import { memoized, memoizedWhenLocked } from '../src/_memoized';
 
 const accessorSpy = jest.fn(() => 'foobar');
 

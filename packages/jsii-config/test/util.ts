@@ -1,4 +1,4 @@
-import { BasePackageJson } from '../lib/schema.ts';
+import { BasePackageJson } from '../src/schema.ts';
 
 export const packageJsonObject: BasePackageJson = {
   name: 'jsii-config-test',

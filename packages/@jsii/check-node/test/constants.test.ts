@@ -1,4 +1,4 @@
-import { NodeRelease } from './constants';
+import { NodeRelease } from '../src/constants';
 
 describe('before EOL', () => {
   test('supported release', () => {
