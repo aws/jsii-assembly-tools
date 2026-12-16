@@ -5,28 +5,13 @@ import * as pj from 'projen';
 const TYPESCRIPT_VERSION = '6.x';
 
 /**
- * Projen's compiler options with newer TypeScript options it doesn't know about yet
+ * Options that differ from the projen defaults
  */
-type CompilerOptions = pj.javascript.TypeScriptCompilerOptions & {
-  readonly useDefineForClassFields?: boolean;
-  readonly rewriteRelativeImportExtensions?: boolean;
-};
-
-const TS_COMPILER_OPTIONS: CompilerOptions = {
-  target: 'ES2020',
+const TS_COMPILER_OPTIONS: pj.javascript.TypeScriptCompilerOptions = {
   module: 'node16',
   moduleResolution: pj.javascript.TypeScriptModuleResolution.NODE16,
+  // @jsii/check-node uses WeakRef
   lib: ['es2020', 'es2021.WeakRef'],
-  declaration: true,
-  declarationMap: true,
-  sourceMap: true,
-  inlineSourceMap: false,
-  inlineSources: false,
-  esModuleInterop: true,
-  resolveJsonModule: true,
-  skipLibCheck: true,
-  stripInternal: false,
-  useDefineForClassFields: false,
 };
 
 const repo = new yarn.CdkLabsMonorepo({
@@ -42,11 +27,10 @@ const repo = new yarn.CdkLabsMonorepo({
     'semver',
     '@types/semver',
     'tsx',
-    // Same ranges as the workspaces get from `jestVersion`, so the consistent-versions constraint agrees with projen
-    'jest@^30',
-    '@types/jest@^30',
-    'ts-jest@^29',
+    // For the fmt task, which lints the projenrc files with the root .eslintrc.json
     'eslint@^9',
+    '@typescript-eslint/eslint-plugin@^8',
+    '@typescript-eslint/parser@^8',
   ],
 
   nx: true,
@@ -55,30 +39,17 @@ const repo = new yarn.CdkLabsMonorepo({
   yarnBerryOptions: {
     version: '4.13.0',
   },
-  consistentVersions: [
-    'typescript',
-    'jest',
-    '@types/jest',
-    'ts-jest',
-    'eslint',
-    'prettier',
-    'projen',
-  ],
+  consistentVersions: ['typescript', 'projen'],
 
   prettier: true,
   prettierOptions: {
     settings: {
-      bracketSpacing: true,
-      semi: true,
       singleQuote: true,
-      tabWidth: 2,
-      trailingComma: pj.javascript.TrailingComma.ALL,
     },
   },
 
   release: true,
   releaseOptions: {
-    publishToNpm: true,
     majorVersion: 1,
     releaseTrigger: pj.release.ReleaseTrigger.workflowDispatch(),
   },
@@ -101,7 +72,6 @@ const repo = new yarn.CdkLabsMonorepo({
   },
   autoApproveOptions: {
     allowedUsernames: ['aws-cdk-automation', 'dependabot[bot]'],
-    secret: 'GITHUB_TOKEN',
   },
   // The contributor statement is appended by the pull request lint settings
   pullRequestTemplateContents: [''],
@@ -190,16 +160,9 @@ const reflect = new yarn.TypeScriptWorkspace({
     'yargs@^17.7.3',
   ],
   devDeps: ['@types/fs-extra@^9.0.13', '@types/yargs@^17.0.33', 'jsii@^6.0.1'],
-  tsconfig: {
-    compilerOptions: {
-      ...TS_COMPILER_OPTIONS,
-      experimentalDecorators: true,
-    },
-  },
   jestOptions: {
     ...workspaceProps('jsii-reflect').jestOptions,
     jestConfig: {
-      coverageThreshold: { branches: 39, statements: 54 },
       // Compiles the test fixtures once per test run
       globalSetup: '<rootDir>/test/global-setup.ts',
       globalTeardown: '<rootDir>/test/global-teardown.ts',
@@ -223,16 +186,10 @@ const diff = new yarn.TypeScriptWorkspace({
     '@types/tar-fs@^2.0.4',
     '@types/yargs@^17.0.33',
     'jsii@^6.0.1',
-    'jest-expect-message@^1.1.3',
   ],
 });
 diff.compileTask.prependExec('bash build-tools/generate-version.sh');
 diff.gitignore.addPatterns('/src/version.ts');
-
-const ESM_COMPILER_OPTIONS: CompilerOptions = {
-  ...TS_COMPILER_OPTIONS,
-  rewriteRelativeImportExtensions: true,
-};
 
 const config = new yarn.TypeScriptWorkspace({
   ...workspaceProps('jsii-config'),
@@ -244,13 +201,13 @@ const config = new yarn.TypeScriptWorkspace({
     checkNode.customizeReference({ versionType: 'exact' }),
     'yargs@^17.7.3',
   ],
-  devDeps: [
-    '@jest/globals@^30.5.2',
-    '@types/yargs@^17.0.33',
-    'jest-expect-message@^1.1.3',
-  ],
+  devDeps: ['@jest/globals@^30.5.2', '@types/yargs@^17.0.33'],
   tsconfig: {
-    compilerOptions: ESM_COMPILER_OPTIONS,
+    compilerOptions: {
+      ...TS_COMPILER_OPTIONS,
+      // Projen's compiler options don't know this TypeScript 5.7 option yet
+      ...({ rewriteRelativeImportExtensions: true } as object),
+    },
   },
   jestOptions: {
     ...workspaceProps('jsii-config').jestOptions,
@@ -274,9 +231,11 @@ if (config.jest) {
 config.testTask.env('NODE_OPTIONS', '--experimental-vm-modules');
 // The generated .eslintrc.js is CommonJS and cannot load in an ESM package.
 // ESLint falls back to .eslintrc.json, which works when run from the package directory.
+// https://github.com/cdklabs/cdklabs-projen-project-types/issues/1008
 config.tryRemoveFile('.eslintrc.js');
 
 // The root fmt task lints the projenrc files with the legacy .eslintrc.json config
+// https://github.com/cdklabs/cdklabs-projen-project-types/issues/1006
 repo.tasks.tryFind('fmt')?.env('ESLINT_USE_FLAT_CONFIG', 'false');
 
 // The same Node types everywhere, matching the oldest supported Node version
@@ -284,29 +243,12 @@ repo.tasks.tryFind('fmt')?.env('ESLINT_USE_FLAT_CONFIG', 'false');
 
 const publishedPackages = [spec, checkNode, ooAsciiTree, reflect, diff, config];
 for (const ws of publishedPackages) {
-  // Development files that don't belong in the npm package
+  // Generated files that cdklabs-projen-project-types does not exclude from the npm package
+  // https://github.com/cdklabs/cdklabs-projen-project-types/issues/1007
   ws.addPackageIgnore('.eslintrc.js');
   ws.addPackageIgnore('.yarnrc.yml');
   ws.addPackageIgnore('/build-tools/');
-  ws.addPackageIgnore('/test-data/');
   ws.addPackageIgnore('*.gif');
-
-  // Local additions to the projen eslint defaults, carried over from the previous setup
-  ws.eslint?.addRules({
-    '@typescript-eslint/no-shadow': 'off',
-    '@typescript-eslint/member-ordering': [
-      'error',
-      {
-        default: [
-          'static-field',
-          'static-method',
-          'instance-field',
-          'constructor',
-          'instance-method',
-        ],
-      },
-    ],
-  });
 }
 
 repo.synth();

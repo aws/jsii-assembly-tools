@@ -24,6 +24,5 @@ tsconfig.tsbuildinfo
 .eslintrc.js
 .yarnrc.yml
 /build-tools/
-/test-data/
 *.gif
 /.gitattributes

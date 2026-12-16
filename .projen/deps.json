@@ -1,17 +1,22 @@
 {
   "dependencies": [
     {
-      "name": "@types/jest",
-      "version": "^30",
-      "type": "build"
-    },
-    {
       "name": "@types/node",
       "version": "^22",
       "type": "build"
     },
     {
       "name": "@types/semver",
+      "type": "build"
+    },
+    {
+      "name": "@typescript-eslint/eslint-plugin",
+      "version": "^8",
+      "type": "build"
+    },
+    {
+      "name": "@typescript-eslint/parser",
+      "version": "^8",
       "type": "build"
     },
     {
@@ -41,11 +46,6 @@
       "type": "build"
     },
     {
-      "name": "jest",
-      "version": "^30",
-      "type": "build"
-    },
-    {
       "name": "nx",
       "type": "build"
     },
@@ -59,11 +59,6 @@
     },
     {
       "name": "semver",
-      "type": "build"
-    },
-    {
-      "name": "ts-jest",
-      "version": "^29",
       "type": "build"
     },
     {

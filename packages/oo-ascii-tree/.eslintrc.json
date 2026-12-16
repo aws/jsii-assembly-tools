@@ -81,7 +81,7 @@
     "no-shadow": [
       "off"
     ],
-    "@typescript-eslint/no-shadow": "off",
+    "@typescript-eslint/no-shadow": "error",
     "@typescript-eslint/no-floating-promises": "error",
     "no-return-await": [
       "off"
@@ -97,11 +97,15 @@
       "error",
       {
         "default": [
-          "static-field",
-          "static-method",
-          "instance-field",
+          "public-static-field",
+          "public-static-method",
+          "protected-static-field",
+          "protected-static-method",
+          "private-static-field",
+          "private-static-method",
+          "field",
           "constructor",
-          "instance-method"
+          "method"
         ]
       }
     ]

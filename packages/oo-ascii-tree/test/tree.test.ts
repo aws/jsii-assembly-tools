@@ -152,12 +152,7 @@ test('toString', () => {
 });
 
 async function diff(tree: AsciiTree, expectedFile: string) {
-  const expectedFilePath = path.resolve(
-    __dirname,
-    '..',
-    'test-data',
-    expectedFile,
-  );
+  const expectedFilePath = path.resolve(__dirname, 'test-data', expectedFile);
   const actual = tree.toString();
   const expected = await fs.readFile(expectedFilePath, 'utf-8');
   expect(actual).toStrictEqual(expected);

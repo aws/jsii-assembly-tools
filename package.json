@@ -20,21 +20,20 @@
     "projen": "projen"
   },
   "devDependencies": {
-    "@types/jest": "^30",
     "@types/node": "^22",
     "@types/semver": "^7",
+    "@typescript-eslint/eslint-plugin": "^8",
+    "@typescript-eslint/parser": "^8",
     "@yarnpkg/types": "^4.0.1",
     "cdklabs-projen-project-types": "^0.6.0",
     "constructs": "^10.0.0",
     "eslint": "^9",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
-    "jest": "^30",
     "nx": "^24.1.1",
     "prettier": "^3.10.3",
     "projen": "^0.105.0",
     "semver": "^7",
-    "ts-jest": "^29",
     "tsx": "^4",
     "typescript": "6.x"
   },

@@ -44,12 +44,7 @@ test('rejects invalid assembly (alt)', () =>
   `));
 
 describe('can load older assemblies', () => {
-  const samplesDir = resolve(
-    __dirname,
-    '..',
-    'test-data',
-    'previous-assemblies',
-  );
+  const samplesDir = resolve(__dirname, 'test-data', 'previous-assemblies');
   for (const sample of readdirSync(samplesDir)) {
     test(sample, () => {
       const data = JSON.parse(

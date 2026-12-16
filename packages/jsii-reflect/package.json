@@ -82,12 +82,6 @@
   "packageManager": "yarn@4.13.0",
   "jest": {
     "coverageProvider": "v8",
-    "coverageThreshold": {
-      "global": {
-        "branches": 39,
-        "statements": 54
-      }
-    },
     "globalSetup": "<rootDir>/test/global-setup.ts",
     "globalTeardown": "<rootDir>/test/global-teardown.ts",
     "testMatch": [

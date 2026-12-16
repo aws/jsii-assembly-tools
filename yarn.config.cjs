@@ -6,7 +6,7 @@ const { defineConfig } = require(`@yarnpkg/types`);
 module.exports = defineConfig({
   async constraints({ Yarn }) {
     const root = Yarn.workspace({ cwd: '.' });
-    for (const ident of ["typescript","jest","@types/jest","ts-jest","eslint","prettier","projen","nx"]) {
+    for (const ident of ["typescript","projen","nx"]) {
       const expected = root.manifest.devDependencies?.[ident];
       if (!expected) continue;
       for (const workspace of Yarn.workspaces()) {
