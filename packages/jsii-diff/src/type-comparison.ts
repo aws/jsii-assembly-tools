@@ -375,9 +375,9 @@ export abstract class ComparableReferenceType<
   /**
    * Validate type signature changes on the given callable (method or initializer)
    */
-  protected validateCallable<T extends reflect.Method | reflect.Initializer>(
-    original: T,
-    updated: T,
+  protected validateCallable<C extends reflect.Method | reflect.Initializer>(
+    original: C,
+    updated: C,
   ) {
     validateStabilities(original, updated, this.mismatches);
     validateNotMadeNonVariadic(original, updated, this.mismatches);

@@ -432,8 +432,8 @@ function flatMap<T, R>(
 /**
  * Check that all requested features are a subset of the features that jsii-reflect itself supports
  */
-function validateFeatureSubset(fs?: JsiiFeature[]) {
-  const unsupported = (fs ?? []).filter(
+function validateFeatureSubset(features?: JsiiFeature[]) {
+  const unsupported = (features ?? []).filter(
     (f) => !JSII_REFLECT_SUPPORTED_ASSEMBLY_FEATURES.includes(f),
   );
   if (unsupported.length > 0) {

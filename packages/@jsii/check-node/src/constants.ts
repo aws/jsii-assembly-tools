@@ -10,11 +10,6 @@ const ONE_DAY_IN_MILLISECONDS = 86_400_000;
  */
 export class NodeRelease {
   /**
-   * How long after end-of-life do we continue to support a node version.
-   */
-  private static readonly DEFAULT_EXTENDED_SUPPORT_MONTHS = 6;
-
-  /**
    * All registered node releases.
    */
   public static readonly ALL_RELEASES: readonly NodeRelease[] = [
@@ -90,6 +85,11 @@ export class NodeRelease {
 
     return { nodeRelease: undefined, knownBroken: false };
   }
+
+  /**
+   * How long after end-of-life do we continue to support a node version.
+   */
+  private static readonly DEFAULT_EXTENDED_SUPPORT_MONTHS = 6;
 
   /**
    * The major version of this node release.

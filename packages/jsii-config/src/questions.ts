@@ -89,7 +89,7 @@ function outDirPrompt(question: NamedPrompt, main: string): NamedPrompt {
 }
 
 function buildQuestions(
-  schema: ConfigPromptsSchema,
+  promptsSchema: ConfigPromptsSchema,
   current: BasePackageJson,
 ): NamedPrompt[] {
   const currentTargets = getNestedValue(['jsii', 'targets'], current) ?? {};
@@ -97,7 +97,7 @@ function buildQuestions(
     name: 'jsiiTargets',
     message: 'Target Languages',
     type: 'checkbox',
-    choices: Object.keys(schema.jsii.targets),
+    choices: Object.keys(promptsSchema.jsii.targets),
     default: Object.keys(currentTargets),
   };
   const tsconfigPrompt: NamedPrompt = {
@@ -122,7 +122,7 @@ function buildQuestions(
   return [
     targetsPrompt,
     tsconfigPrompt,
-    ...flattenNestedQuestions(schema, current).map((q) =>
+    ...flattenNestedQuestions(promptsSchema, current).map((q) =>
       q.name === 'jsii.tsc.outDir' && typeof main === 'string'
         ? outDirPrompt(q, main)
         : q,
