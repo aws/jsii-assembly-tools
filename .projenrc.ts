@@ -57,7 +57,10 @@ const repo = new yarn.CdkLabsMonorepo({
   release: true,
   releaseOptions: {
     majorVersion: 1,
-    releaseTrigger: pj.release.ReleaseTrigger.workflowDispatch(),
+    // Every Wednesday at 10:00 UTC. Can also be started by hand.
+    releaseTrigger: pj.release.ReleaseTrigger.scheduled({
+      schedule: '0 10 * * 3',
+    }),
   },
   npmTrustedPublishing: true,
   // The publish jobs run in this GitHub environment, which npm trusted publishing is bound to
