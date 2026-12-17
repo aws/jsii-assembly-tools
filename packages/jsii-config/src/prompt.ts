@@ -18,23 +18,27 @@ function getPassThroughValues(current: BasePackageJson): {
   };
 }
 
-/**
- * Keys that would modify an object's prototype instead of the object
- */
-const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-
 function setNestedValue(obj: any, key: string, value: any): void {
   const parts = key.split('.');
-  if (parts.some((part) => UNSAFE_KEYS.has(part))) {
-    throw new Error(`Invalid configuration key: ${key}`);
-  }
-
   let current = obj;
-  for (let i = 0; i < parts.length - 1; i++) {
-    current[parts[i]] ??= {};
-    current = current[parts[i]];
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    // Never write to an object's prototype
+    if (
+      part === '__proto__' ||
+      part === 'constructor' ||
+      part === 'prototype'
+    ) {
+      throw new Error(`Invalid configuration key: ${key}`);
+    }
+
+    if (i === parts.length - 1) {
+      current[part] = value;
+    } else {
+      current[part] ??= {};
+      current = current[part];
+    }
   }
-  current[parts[parts.length - 1]] = value;
 }
 
 async function askQuestion(
