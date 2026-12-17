@@ -251,6 +251,46 @@ repo.github
   ?.tryFindWorkflow('auto-queue')
   ?.file?.addOverride('jobs.enableAutoQueue.environment', 'automation');
 
+// CodeQL code scanning, also on merge queue entries.
+// GitHub's default setup does not run on merge_group events, so the required Analyze checks never report there.
+const codeqlAction = (name: string) =>
+  `github/codeql-action/${name}@536ab0cf61cdc964bbc218ac93b5274e7c297b2c`; // v4.39.7
+const codeql = new pj.github.GithubWorkflow(repo.github!, 'codeql');
+codeql.on({
+  pullRequest: {},
+  mergeGroup: {},
+  push: { branches: ['main'] },
+  schedule: [{ cron: '0 6 * * 1' }],
+  workflowDispatch: {},
+});
+codeql.addJobs({
+  analyze: {
+    name: 'Analyze (${{ matrix.language }})',
+    ...repo.github!.runsOnConfig(),
+    permissions: {
+      contents: pj.github.workflows.JobPermission.READ,
+      securityEvents: pj.github.workflows.JobPermission.WRITE,
+    },
+    strategy: {
+      failFast: false,
+      matrix: { domain: { language: ['javascript-typescript', 'actions'] } },
+    },
+    steps: [
+      pj.github.WorkflowSteps.checkout(),
+      {
+        name: 'Initialize CodeQL',
+        uses: codeqlAction('init'),
+        with: { languages: '${{ matrix.language }}', 'build-mode': 'none' },
+      },
+      {
+        name: 'Perform CodeQL Analysis',
+        uses: codeqlAction('analyze'),
+        with: { category: '/language:${{ matrix.language }}' },
+      },
+    ],
+  },
+});
+
 // The same Node types everywhere, matching the oldest supported Node version
 [repo, ...repo.subprojects].forEach((p) => p.addDevDeps('@types/node@^22'));
 
