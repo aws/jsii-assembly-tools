@@ -8,12 +8,8 @@ import * as semver from 'semver';
  * once per package, so the result must not depend on the package: the version
  * is the highest released version of any package, bumped according to the
  * conventional commits in the whole repository since the latest release.
- *
- * Pass `atLeast:<version>` to release at least that version.
  */
 function main() {
-  const minVersion = parseArgs(process.argv.slice(2));
-
   const releases = git('tag', '--list', '*@v*')
     .split('\n')
     .map((tag) => ({ tag, version: tag.slice(tag.lastIndexOf('@v') + 2) }))
@@ -35,22 +31,8 @@ function main() {
     .map((m) => m.trim())
     .filter(Boolean);
 
-  const next = semver.inc(latest.version, bumpType(messages))!;
-
   // eslint-disable-next-line no-console
-  console.log(minVersion && semver.gt(minVersion, next) ? minVersion : next);
-}
-
-function parseArgs(args: string[]): string | undefined {
-  let minVersion: string | undefined;
-  for (const arg of args) {
-    const [cmd, value] = arg.split(':');
-    if (cmd !== 'atLeast' || !semver.valid(value)) {
-      throw new Error(`Unknown argument: ${arg}`);
-    }
-    minVersion = value;
-  }
-  return minVersion;
+  console.log(semver.inc(latest.version, bumpType(messages)));
 }
 
 function bumpType(messages: string[]): semver.ReleaseType {
