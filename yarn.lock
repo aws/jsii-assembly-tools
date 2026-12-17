@@ -1518,7 +1518,7 @@ __metadata:
     jest-junit: "npm:^17"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.0"
+    projen: "npm:^0.105.34"
     semver: "npm:^7.8.6"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
@@ -1553,7 +1553,7 @@ __metadata:
     jest-junit: "npm:^17"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.0"
+    projen: "npm:^0.105.34"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
     typescript-json-schema: "npm:^0.68.0"
@@ -3008,7 +3008,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cdklabs-projen-project-types@npm:^0.6.0":
+"cdklabs-projen-project-types@npm:^0.6.25":
   version: 0.6.25
   resolution: "cdklabs-projen-project-types@npm:0.6.25"
   dependencies:
@@ -5781,14 +5781,14 @@ __metadata:
     "@typescript-eslint/eslint-plugin": "npm:^8"
     "@typescript-eslint/parser": "npm:^8"
     "@yarnpkg/types": "npm:^4.0.1"
-    cdklabs-projen-project-types: "npm:^0.6.0"
+    cdklabs-projen-project-types: "npm:^0.6.25"
     constructs: "npm:^10.0.0"
     eslint: "npm:^9"
     eslint-config-prettier: "npm:^10.2.0"
     eslint-plugin-prettier: "npm:^5.5.7"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.0"
+    projen: "npm:^0.105.34"
     semver: "npm:^7"
     tsx: "npm:^4"
     typescript: "npm:6.x"
@@ -5819,7 +5819,7 @@ __metadata:
     jest-junit: "npm:^17"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.0"
+    projen: "npm:^0.105.34"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
     yargs: "npm:^17.7.3"
@@ -5856,7 +5856,7 @@ __metadata:
     log4js: "npm:^6.9.1"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.0"
+    projen: "npm:^0.105.34"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
     yargs: "npm:^17.7.3"
@@ -5892,7 +5892,7 @@ __metadata:
     nx: "npm:^24.1.1"
     oo-ascii-tree: "npm:^0.0.0"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.0"
+    projen: "npm:^0.105.34"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
     yargs: "npm:^17.7.3"
@@ -6667,7 +6667,7 @@ __metadata:
     jest-junit: "npm:^17"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.0"
+    projen: "npm:^0.105.34"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
   languageName: unknown
@@ -6975,7 +6975,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"projen@npm:^0.105.0":
+"projen@npm:^0.105.34":
   version: 0.105.34
   resolution: "projen@npm:0.105.34"
   dependencies:
