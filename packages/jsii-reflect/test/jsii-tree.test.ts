@@ -4,7 +4,7 @@ import { promisify } from 'util';
 
 import { fixtureDir } from './fixture';
 
-const exec = promisify(childProcess.exec);
+const execFile = promisify(childProcess.execFile);
 
 test('jsii-tree', () => expect(jsiiTree()).resolves.toMatchSnapshot());
 
@@ -24,16 +24,14 @@ test('jsii-tree --signatures', () =>
   expect(jsiiTree('--signatures')).resolves.toMatchSnapshot());
 
 async function jsiiTree(...args: string[]) {
-  const command = [
-    process.execPath,
+  // Pass the arguments directly, so paths with spaces or shell characters are not interpreted by a shell
+  const { stdout, stderr } = await execFile(process.execPath, [
     ...process.execArgv,
     path.join(__dirname, '..', 'bin', 'jsii-tree'),
     ...args,
     '--no-colors',
     fixtureDir('jsii-calc'),
-  ].join(' ');
-
-  const { stdout, stderr } = await exec(command);
+  ]);
 
   if (stderr) {
     console.error(stderr);

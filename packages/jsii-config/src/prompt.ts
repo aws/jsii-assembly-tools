@@ -18,8 +18,17 @@ function getPassThroughValues(current: BasePackageJson): {
   };
 }
 
+/**
+ * Keys that would modify an object's prototype instead of the object
+ */
+const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 function setNestedValue(obj: any, key: string, value: any): void {
   const parts = key.split('.');
+  if (parts.some((part) => UNSAFE_KEYS.has(part))) {
+    throw new Error(`Invalid configuration key: ${key}`);
+  }
+
   let current = obj;
   for (let i = 0; i < parts.length - 1; i++) {
     current[parts[i]] ??= {};

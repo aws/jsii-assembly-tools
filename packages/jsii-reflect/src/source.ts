@@ -67,10 +67,11 @@ export function repositoryUrl(
   }
 
   const repo = item.assembly.repository;
+  const url = tryParseUrl(repo.url);
   if (
-    !repo.url.startsWith('https://') ||
-    !repo.url.includes('github.com') ||
-    !repo.url.endsWith('.git')
+    url?.protocol !== 'https:' ||
+    url.hostname !== 'github.com' ||
+    !url.pathname.endsWith('.git')
   ) {
     return undefined;
   }
@@ -80,4 +81,12 @@ export function repositoryUrl(
   const prefix = repo.url.slice(0, -4);
 
   return `${prefix}/blob/${ref}/${loc.filename}#L${loc.line}`;
+}
+
+function tryParseUrl(url: string): URL | undefined {
+  try {
+    return new URL(url);
+  } catch {
+    return undefined;
+  }
 }

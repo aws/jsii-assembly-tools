@@ -31,6 +31,20 @@ test('get full github source location for a class or method', () => {
   );
 });
 
+test('no source location for repositories that are not on github.com', () => {
+  // WHEN
+  const assembly = assemblyFromSource('export class Foo {}', (obj) => {
+    obj.repository = {
+      type: 'git',
+      url: 'https://example.com/github.com.git',
+    };
+  });
+
+  // THEN
+  const klass = assembly.findType('testpkg.Foo');
+  expect(reflect.repositoryUrl(klass)).toBeUndefined();
+});
+
 test('getInterfaces(true) on a class lists each interface once', () => {
   // GIVEN
   const assembly = assemblyFromSource(`
