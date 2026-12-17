@@ -5,6 +5,12 @@ import * as pj from 'projen';
 const TYPESCRIPT_VERSION = '6.x';
 
 /**
+ * The lowest version the next release of all packages can have.
+ * Releases continue from the higher of this and the latest release.
+ */
+const MIN_VERSION = '1.500.0';
+
+/**
  * Options that differ from the projen defaults
  */
 const TS_COMPILER_OPTIONS: pj.javascript.TypeScriptCompilerOptions = {
@@ -106,7 +112,7 @@ function workspaceProps(name: string) {
       jestVersion: '^30',
     },
     releasableCommits: pj.ReleasableCommits.featuresAndFixes(repoRoot),
-    nextVersionCommand: `tsx ${repoRoot}/projenrc/next-version.ts`,
+    nextVersionCommand: `tsx ${repoRoot}/projenrc/next-version.ts atLeast:${MIN_VERSION}`,
   } satisfies Partial<yarn.TypeScriptWorkspaceOptions>;
 }
 
