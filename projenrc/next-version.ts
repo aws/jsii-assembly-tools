@@ -8,6 +8,9 @@ import * as semver from 'semver';
  * once per package, so the result must not depend on the package: the version
  * is the highest released version of any package, bumped according to the
  * conventional commits in the whole repository since the latest release.
+ *
+ * A `Release-As: <version>` line in a commit message since the latest release
+ * sets the next version instead, if it is higher than the latest release.
  */
 function main() {
   const releases = git('tag', '--list', '*@v*')
@@ -32,7 +35,35 @@ function main() {
     .filter(Boolean);
 
   // eslint-disable-next-line no-console
-  console.log(semver.inc(latest.version, bumpType(messages)));
+  console.log(
+    releaseAs(messages, latest.version) ??
+      semver.inc(latest.version, bumpType(messages)),
+  );
+}
+
+/**
+ * The highest version requested with a `Release-As:` line, if any
+ */
+function releaseAs(
+  messages: string[],
+  latestVersion: string,
+): string | undefined {
+  const requested = messages
+    .flatMap((m) => [...m.matchAll(/^Release-As:\s*(\S+)\s*$/gm)])
+    .map((match) => match[1]);
+
+  for (const version of requested) {
+    if (!semver.valid(version)) {
+      throw new Error(`Invalid version in "Release-As: ${version}"`);
+    }
+    if (!semver.gt(version, latestVersion)) {
+      throw new Error(
+        `"Release-As: ${version}" is not higher than the latest release ${latestVersion}`,
+      );
+    }
+  }
+
+  return requested.sort(semver.rcompare)[0];
 }
 
 function bumpType(messages: string[]): semver.ReleaseType {
