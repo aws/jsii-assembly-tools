@@ -129,10 +129,22 @@ export class Assembly extends ModuleLike {
   }
 
   /**
-   * The SPDX name of the license this assembly is distributed on.
+   * The license this assembly is distributed under (as declared in `package.json`).
+   *
+   * This value is not guaranteed to be a standard SPDX license identifier; check
+   * `spdxLicense` to determine whether it is an exact standard SPDX license ID.
    */
   public get license(): string {
     return this.spec.license;
+  }
+
+  /**
+   * Indicates whether `license` is a standard SPDX license identifier
+   * (exact ID membership in the SPDX license list, not an SPDX expression),
+   * or `undefined` on assemblies produced by older versions of jsii.
+   */
+  public get spdxLicense(): boolean | undefined {
+    return this.spec.spdxLicense;
   }
 
   /**
