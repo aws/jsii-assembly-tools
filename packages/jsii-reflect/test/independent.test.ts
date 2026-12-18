@@ -75,3 +75,35 @@ test('getInterfaces(true) on a class lists each interface once', () => {
     'ITwo',
   ]);
 });
+
+describe('Assembly.spdxLicense', () => {
+  test('returns undefined when spdxLicense is omitted on a legacy assembly', () => {
+    const base = assemblyFromSource('export class Foo {}');
+    const legacySpec = JSON.parse(JSON.stringify(base.spec));
+    delete legacySpec.spdxLicense;
+    expect('spdxLicense' in legacySpec).toBe(false);
+
+    const ts = new reflect.TypeSystem();
+    const assembly = ts.addAssembly(
+      new reflect.Assembly(ts, legacySpec, '/fake-dir', {}),
+    );
+    expect(assembly.spdxLicense).toBeUndefined();
+  });
+
+  test.each([true, false])(
+    'returns %s when spec.spdxLicense is %s',
+    (spdxLicense) => {
+      const base = assemblyFromSource('export class Foo {}');
+      const specWithFlag = {
+        ...JSON.parse(JSON.stringify(base.spec)),
+        spdxLicense,
+      };
+
+      const ts = new reflect.TypeSystem();
+      const assembly = ts.addAssembly(
+        new reflect.Assembly(ts, specWithFlag, '/fake-dir', {}),
+      );
+      expect(assembly.spdxLicense).toBe(spdxLicense);
+    },
+  );
+});
