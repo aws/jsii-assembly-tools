@@ -107,9 +107,20 @@ export interface Assembly
   jsiiVersion: string;
 
   /**
-   * The SPDX name of the license this assembly is distributed on.
+   * The license this assembly is distributed under (as declared in `package.json`).
+   *
+   * This value is not guaranteed to be a standard SPDX license identifier; check
+   * `spdxLicense` to determine whether it is an exact standard SPDX license ID.
    */
   license: string;
+
+  /**
+   * Indicates whether `license` is a standard SPDX license identifier
+   * (exact ID membership in the SPDX license list, not an SPDX expression).
+   *
+   * Omitted on assemblies produced by older versions of jsii.
+   */
+  spdxLicense?: boolean;
 
   /**
    * Arbitrary key-value pairs of metadata, which the maintainer chose to
