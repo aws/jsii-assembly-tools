@@ -76,34 +76,34 @@ test('getInterfaces(true) on a class lists each interface once', () => {
   ]);
 });
 
-describe('Assembly.spdxLicense', () => {
-  test('returns undefined when spdxLicense is omitted on a legacy assembly', () => {
+describe('Assembly.licenseIsSpdx', () => {
+  test('returns undefined when licenseIsSpdx is omitted on a legacy assembly', () => {
     const base = assemblyFromSource('export class Foo {}');
     const legacySpec = JSON.parse(JSON.stringify(base.spec));
-    delete legacySpec.spdxLicense;
-    expect('spdxLicense' in legacySpec).toBe(false);
+    delete legacySpec.licenseIsSpdx;
+    expect('licenseIsSpdx' in legacySpec).toBe(false);
 
     const ts = new reflect.TypeSystem();
     const assembly = ts.addAssembly(
       new reflect.Assembly(ts, legacySpec, '/fake-dir', {}),
     );
-    expect(assembly.spdxLicense).toBeUndefined();
+    expect(assembly.licenseIsSpdx).toBeUndefined();
   });
 
   test.each([true, false])(
-    'returns %s when spec.spdxLicense is %s',
-    (spdxLicense) => {
+    'returns %s when spec.licenseIsSpdx is %s',
+    (licenseIsSpdx) => {
       const base = assemblyFromSource('export class Foo {}');
       const specWithFlag = {
         ...JSON.parse(JSON.stringify(base.spec)),
-        spdxLicense,
+        licenseIsSpdx,
       };
 
       const ts = new reflect.TypeSystem();
       const assembly = ts.addAssembly(
         new reflect.Assembly(ts, specWithFlag, '/fake-dir', {}),
       );
-      expect(assembly.spdxLicense).toBe(spdxLicense);
+      expect(assembly.licenseIsSpdx).toBe(licenseIsSpdx);
     },
   );
 });

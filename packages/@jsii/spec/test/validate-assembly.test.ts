@@ -55,7 +55,7 @@ describe('can load older assemblies', () => {
   }
 });
 
-describe('spdxLicense', () => {
+describe('licenseIsSpdx', () => {
   const legacySamplePath = resolve(
     __dirname,
     'test-data',
@@ -67,26 +67,26 @@ describe('spdxLicense', () => {
     const data = JSON.parse(
       readFileSync(legacySamplePath, { encoding: 'utf-8' }),
     );
-    expect('spdxLicense' in data).toBe(false);
+    expect('licenseIsSpdx' in data).toBe(false);
     return data;
   }
 
-  test('accepts legacy assembly with spdxLicense omitted', () => {
+  test('accepts legacy assembly with licenseIsSpdx omitted', () => {
     const data = loadLegacyAssembly();
     expect(validateAssembly(data)).toBe(data);
   });
 
-  test.each([true, false])('accepts spdxLicense=%s', (spdxLicense) => {
-    const data = { ...loadLegacyAssembly(), spdxLicense };
+  test.each([true, false])('accepts licenseIsSpdx=%s', (licenseIsSpdx) => {
+    const data = { ...loadLegacyAssembly(), licenseIsSpdx };
     expect(validateAssembly(data)).toBe(data);
   });
 
   test.each(['true', 1, null])(
-    'rejects non-boolean spdxLicense=%j',
-    (spdxLicense) => {
-      const data = { ...loadLegacyAssembly(), spdxLicense };
+    'rejects non-boolean licenseIsSpdx=%j',
+    (licenseIsSpdx) => {
+      const data = { ...loadLegacyAssembly(), licenseIsSpdx };
       expect(() => validateAssembly(data)).toThrow(
-        /spdxLicense must be boolean/,
+        /licenseIsSpdx must be boolean/,
       );
     },
   );
