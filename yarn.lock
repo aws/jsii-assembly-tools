@@ -1518,7 +1518,7 @@ __metadata:
     jest-junit: "npm:^17"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.34"
+    projen: "npm:^0.105.40"
     semver: "npm:^7.8.6"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
@@ -1553,7 +1553,7 @@ __metadata:
     jest-junit: "npm:^17"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.34"
+    projen: "npm:^0.105.40"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
     typescript-json-schema: "npm:^0.68.0"
@@ -3008,15 +3008,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cdklabs-projen-project-types@npm:^0.6.25":
-  version: 0.6.25
-  resolution: "cdklabs-projen-project-types@npm:0.6.25"
+"cdklabs-projen-project-types@npm:^0.6.29":
+  version: 0.6.29
+  resolution: "cdklabs-projen-project-types@npm:0.6.29"
   dependencies:
     yaml: "npm:^2.9.1"
   peerDependencies:
     constructs: ^10.0.0
     projen: ">=0.104.12 <1.0.0"
-  checksum: 10c0/11892d270ba97c1e8eedcda04edfd1d1c83922292a8dcf2b37cba32c254c0eba9b36ceacf76093dc32fe3a1c1e2df18e4f0f859b9a35b8259cc0ada84c0844b0
+  checksum: 10c0/65ce78da34d9f024b854c5ef203d7fcac967fbc185c87934ce1adee736cac6a7e9a1f4ec724e9d1f19376a7bcbc4ae31945b1387dbaa6971e4b00fd762270942
   languageName: node
   linkType: hard
 
@@ -5781,14 +5781,14 @@ __metadata:
     "@typescript-eslint/eslint-plugin": "npm:^8"
     "@typescript-eslint/parser": "npm:^8"
     "@yarnpkg/types": "npm:^4.0.1"
-    cdklabs-projen-project-types: "npm:^0.6.25"
+    cdklabs-projen-project-types: "npm:^0.6.29"
     constructs: "npm:^10.0.0"
     eslint: "npm:^9"
     eslint-config-prettier: "npm:^10.2.0"
     eslint-plugin-prettier: "npm:^5.5.7"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.34"
+    projen: "npm:^0.105.40"
     semver: "npm:^7"
     tsx: "npm:^4"
     typescript: "npm:6.x"
@@ -5819,7 +5819,7 @@ __metadata:
     jest-junit: "npm:^17"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.34"
+    projen: "npm:^0.105.40"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
     yargs: "npm:^17.7.3"
@@ -5856,7 +5856,7 @@ __metadata:
     log4js: "npm:^6.9.1"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.34"
+    projen: "npm:^0.105.40"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
     yargs: "npm:^17.7.3"
@@ -5892,7 +5892,7 @@ __metadata:
     nx: "npm:^24.1.1"
     oo-ascii-tree: "npm:^0.0.0"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.34"
+    projen: "npm:^0.105.40"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
     yargs: "npm:^17.7.3"
@@ -6667,7 +6667,7 @@ __metadata:
     jest-junit: "npm:^17"
     nx: "npm:^24.1.1"
     prettier: "npm:^3.10.3"
-    projen: "npm:^0.105.34"
+    projen: "npm:^0.105.40"
     ts-jest: "npm:^29"
     typescript: "npm:6.x"
   languageName: unknown
@@ -6975,9 +6975,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"projen@npm:^0.105.34":
-  version: 0.105.34
-  resolution: "projen@npm:0.105.34"
+"projen@npm:^0.105.40":
+  version: 0.105.40
+  resolution: "projen@npm:0.105.40"
   dependencies:
     "@iarna/toml": "npm:^2.2.5"
     case: "npm:^1.6.3"
@@ -6999,7 +6999,7 @@ __metadata:
     constructs: ^10.5.0
   bin:
     projen: bin/projen
-  checksum: 10c0/660748e9a133cdd9d68f17f83936433be3d1c84894b4737a5af375b04465a43701745a355d8241eb5de77d4d9abbda47f2f488cf7495f6f347d7ab488536d9cd
+  checksum: 10c0/8d6c1d4b49ae742b715d85d51c922f2f7f02911d88b3d08dc3dfacc4163fa031a115eb9f8426bf8b6ddc529e203131e0252677641c07b2404a793e7da3d09154
   languageName: node
   linkType: hard
 

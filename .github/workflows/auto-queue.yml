@@ -17,6 +17,7 @@ jobs:
     permissions:
       pull-requests: write
       contents: write
+    environment: automation
     if: (github.event.action != 'edited' || github.event.changes.base)
     steps:
       - id: auto-queue-pr
@@ -25,4 +26,3 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.number }}
         run: gh pr merge --auto --squash "$PR_NUMBER" --repo "$GH_REPO"
-    environment: automation
