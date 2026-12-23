@@ -14,6 +14,8 @@ jsii-config requires an existing package.json with the following fields:
 - main
 - author
 
+The wizard sets `jsii.outdir` (default `dist`) for generated language packages. It suggests the `types` path beside the package's `main` entry point and keeps the TypeScript compiler output directory (`jsii.tsc.outDir`) as a separate setting.
+
 For details on the content of these fields, [see the jsii documentation](https://aws.github.io/jsii/user-guides/lib-author/configuration/#additional-requirements-extensions).
 
 jsii-config can be called via npx.

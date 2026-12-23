@@ -139,7 +139,7 @@ describe('jsii-config', () => {
       expect(stability).toHaveProperty('default', 'experimental');
 
       expect(types).toHaveProperty('type', 'input');
-      expect(types).toHaveProperty('default', 'index.d.ts');
+      expect(types).toHaveProperty('default', 'bin/index.d.ts');
 
       expect(tscOutDir).toHaveProperty('type', 'input');
       // the directory that holds "main" (bin/jsii-config)
@@ -148,6 +148,10 @@ describe('jsii-config', () => {
       expect(versionFormat).toHaveProperty('type', 'list');
       expect(versionFormat.choices).toContain('full');
       expect(versionFormat.choices).toContain('short');
+
+      const jsiiOutDir = findQuestion('jsii.outdir', questions);
+      expect(jsiiOutDir).toHaveProperty('type', 'input');
+      expect(jsiiOutDir).toHaveProperty('default', 'dist');
 
       expect(targets).toHaveProperty('type', 'checkbox');
       expect(targets).toHaveProperty('choices', [
@@ -256,6 +260,7 @@ describe('jsii-config', () => {
 
     [
       'types',
+      'jsii.outdir',
       'jsii.targets.java.package',
       'jsii.targets.java.maven.groupId',
       'jsii.targets.java.maven.artifactId',
@@ -335,6 +340,30 @@ describe('jsii-config', () => {
     });
   });
 
+  describe('types and main', () => {
+    const typesQuestion = (main: string, types?: string) =>
+      findQuestion(
+        'types',
+        getQuestions({
+          ...packageJsonObject,
+          main,
+          ...(types ? { types } : {}),
+        }),
+      );
+
+    it('defaults types to index.d.ts beside main', () => {
+      expect(typesQuestion('index.js').default).toBe('index.d.ts');
+      expect(typesQuestion('dist/index.js').default).toBe('dist/index.d.ts');
+      expect(typesQuestion('dist\\index.js').default).toBe('dist/index.d.ts');
+    });
+
+    it('keeps an existing types path as the default', () => {
+      expect(typesQuestion('dist/index.js', 'types/index.d.ts').default).toBe(
+        'types/index.d.ts',
+      );
+    });
+  });
+
   describe('no existing jsii configuration', () => {
     it('returns new config with empty values removed', async () => {
       readFileMock.mockImplementation(
@@ -350,10 +379,11 @@ describe('jsii-config', () => {
         .mockResolvedValueOnce('jsii-managed')
         .mockResolvedValueOnce('experimental')
         .mockResolvedValueOnce('short');
-      // inputs: types, tsc.outDir
+      // inputs: types, jsii.outdir, tsc.outDir
       inputMock
-        .mockResolvedValueOnce('index.d.ts')
-        .mockResolvedValueOnce('dist');
+        .mockResolvedValueOnce('bin/index.d.ts')
+        .mockResolvedValueOnce('dist')
+        .mockResolvedValueOnce('bin');
       // confirm
       confirmMock.mockResolvedValueOnce(true);
 
@@ -361,11 +391,12 @@ describe('jsii-config', () => {
       expect(subject).toEqual({
         ...packageJsonObject,
         stability: 'experimental',
-        types: 'index.d.ts',
+        types: 'bin/index.d.ts',
         jsii: {
           versionFormat: 'short',
+          outdir: 'dist',
           tsc: {
-            outDir: 'dist',
+            outDir: 'bin',
           },
         },
       });
@@ -377,6 +408,7 @@ describe('jsii-config', () => {
       stability: Stability.Experimental,
       types: 'TYPES',
       jsii: {
+        outdir: 'OUTDIR',
         tsc: {
           outDir: 'OUTDIR',
         },
@@ -415,6 +447,7 @@ describe('jsii-config', () => {
         jsiiTargets: ['java', 'dotnet', 'python'],
         stability: 'experimental',
         types: 'TYPES',
+        ['jsii.outdir']: 'OUTDIR',
         ['jsii.tsc.outDir']: 'OUTDIR',
         ['jsii.versionFormat']: 'short',
         ['jsii.targets.java.package']: 'JAVA_PACKAGE',
@@ -457,9 +490,10 @@ describe('jsii-config', () => {
         .mockResolvedValueOnce('jsii-managed')
         .mockResolvedValueOnce('stable')
         .mockResolvedValueOnce('short');
-      // inputs: types, tsc.outDir
+      // inputs: types, jsii.outdir, tsc.outDir
       inputMock
         .mockResolvedValueOnce('new_types.d.ts')
+        .mockResolvedValueOnce('new_output')
         .mockResolvedValueOnce('dist');
       // confirm
       confirmMock.mockResolvedValueOnce(true);
@@ -470,6 +504,7 @@ describe('jsii-config', () => {
         stability: 'stable',
         types: 'new_types.d.ts',
         jsii: {
+          outdir: 'new_output',
           tsc: {
             outDir: 'dist',
           },
@@ -499,6 +534,7 @@ describe('jsii-config', () => {
         .mockResolvedValueOnce('short');
       inputMock
         .mockResolvedValueOnce('index.d.ts')
+        .mockResolvedValueOnce('dist')
         .mockResolvedValueOnce('PYTHON_DISTNAME')
         .mockResolvedValueOnce('PYTHON_MODULE')
         .mockResolvedValueOnce('OUTDIR');
@@ -513,6 +549,7 @@ describe('jsii-config', () => {
         .mockResolvedValueOnce('short');
       inputMock
         .mockResolvedValueOnce('index.d.ts')
+        .mockResolvedValueOnce('dist')
         .mockResolvedValueOnce('PYTHON_DISTNAME')
         .mockResolvedValueOnce('PYTHON_MODULE')
         .mockResolvedValueOnce('OUTDIR');

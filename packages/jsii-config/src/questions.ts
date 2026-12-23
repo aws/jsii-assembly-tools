@@ -122,11 +122,25 @@ function buildQuestions(
   return [
     targetsPrompt,
     tsconfigPrompt,
-    ...flattenNestedQuestions(promptsSchema, current).map((q) =>
-      q.name === 'jsii.tsc.outDir' && typeof main === 'string'
-        ? outDirPrompt(q, main)
-        : q,
-    ),
+    ...flattenNestedQuestions(promptsSchema, current).map((q) => {
+      if (
+        q.name === 'types' &&
+        current.types === undefined &&
+        typeof main === 'string'
+      ) {
+        const mainDir = path.posix.dirname(main.replace(/\\/g, '/'));
+        return {
+          ...q,
+          default: path.posix.join(mainDir, 'index.d.ts'),
+        };
+      }
+
+      if (q.name === 'jsii.tsc.outDir' && typeof main === 'string') {
+        return outDirPrompt(q, main);
+      }
+
+      return q;
+    }),
   ];
 }
 

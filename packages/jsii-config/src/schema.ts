@@ -103,6 +103,13 @@ const schema: ConfigPromptsSchema = {
     default: 'index.d.ts',
   },
   jsii: {
+    outdir: {
+      type: 'input',
+      message:
+        'Jsii Output Directory - Location for generated language packages',
+      default: 'dist',
+      validate: hasLength,
+    },
     versionFormat: {
       type: 'list',
       message:
