@@ -60,6 +60,51 @@ export function validateNotMadeAbstract(
 }
 
 /**
+ * The constructor has not been made less visible
+ *
+ * Make sure the following remains compilable:
+ *
+ * ```
+ * new CLASS();
+ * class SUB extends CLASS { }
+ * ```
+ */
+export function validateInitializerNotHidden(
+  original: reflect.ClassType,
+  updated: reflect.ClassType,
+  mismatches: IReport,
+) {
+  if (!original.initializer) {
+    return;
+  }
+
+  // Private constructors are not in the assembly. All other classes have an
+  // initializer, even if they don't declare a constructor.
+  if (!updated.initializer) {
+    mismatches.report({
+      ruleKey: 'removed',
+      message: 'has been made private',
+      violator: original.initializer,
+    });
+    return;
+  }
+
+  // The constructor of an abstract class can only be called by subclasses, so
+  // for those 'public' and 'protected' are the same.
+  if (
+    !original.abstract &&
+    !original.initializer.protected &&
+    updated.initializer.protected
+  ) {
+    mismatches.report({
+      ruleKey: 'hidden',
+      message: "changed from 'public' to 'protected'",
+      violator: original.initializer,
+    });
+  }
+}
+
+/**
  * The updated type has not had its @subclassable attribute removed
  *
  * This would lift a restriction we can't afford.
