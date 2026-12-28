@@ -55,6 +55,35 @@ describe('can load older assemblies', () => {
   }
 });
 
+describe('type name safety', () => {
+  test('rejects a schema-valid assembly with an unsafe type name', () => {
+    const data = JSON.parse(
+      readFileSync(
+        resolve(
+          __dirname,
+          'test-data',
+          'previous-assemblies',
+          '0.21.2.jsii.json',
+        ),
+        { encoding: 'utf-8' },
+      ),
+    );
+
+    // Clone an existing (schema-valid) type, so that the unsafe name is the
+    // only thing wrong with this assembly.
+    const fqn = '@aws-cdk/aws-ecs-patterns../Evil';
+    data.types[fqn] = {
+      ...Object.values(data.types as Record<string, any>)[0],
+      fqn,
+      name: 'Evil',
+    };
+
+    expect(() => validateAssembly(data)).toThrow(
+      /cannot safely be used as file names/,
+    );
+  });
+});
+
 describe('licenseIsSpdx', () => {
   const legacySamplePath = resolve(
     __dirname,
