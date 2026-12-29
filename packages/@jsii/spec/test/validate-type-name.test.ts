@@ -58,7 +58,20 @@ describe(validateTypeNames, () => {
       ['trailing parent traversal', 'Foo..'],
       ['bare backslash', 'Foo\\Bar'],
       ['leading backslash', '\\Foo'],
-    ])('rejects a type name containing a %s', (_, name) => {
+      ['unscoped forward slash', 'foo/bar'],
+      ['absolute path', '/etc/passwd'],
+      ['second forward slash', '@scope/pkg/evil'],
+      ['home directory reference', '~/evil'],
+      ['single dot', '.'],
+      ['leading dot', '.evil'],
+      ['trailing dot', 'Foo.'],
+      ['empty string', ''],
+      ['space', 'Foo Bar'],
+      ['control character', 'Foo\u0000Bar'],
+      ['shell metacharacter', 'Foo;rm -rf /'],
+      ['drive letter', 'C:\\evil'],
+      ['scope without a package', '@scope'],
+    ])('rejects a type name with a %s', (_, name) => {
       const assembly = assemblyWith((a) => {
         a.types['@scope/pkg.Bucket'].name = name;
       });
@@ -72,9 +85,13 @@ describe(validateTypeNames, () => {
       ['a scoped package name', '@scope/pkg'],
       ['a scoped fqn', '@scope/pkg.Bucket'],
       ['a dotted fqn', 'pkg.aws_s3.Bucket'],
-      ['a bare forward slash', 'foo/bar'],
       ['a simple name', 'Bucket'],
       ['a single dot', 'foo.bar'],
+      ['a dashed package name', 'aws-cdk-lib'],
+      ['a dotted package name', '@scope/foo.bar'],
+      ['a dashed scope', '@aws-cdk/aws-s3.Bucket'],
+      ['an underscored submodule', '@scope/pkg.aws_s3'],
+      ['digits', 'pkg.S3Bucket2'],
     ])('accepts %s', (_, name) => {
       const assembly = assemblyWith((a) => {
         a.types['@scope/pkg.Bucket'].name = name;

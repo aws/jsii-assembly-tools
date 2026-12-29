@@ -8,6 +8,20 @@
 const MAX_REPORTED_NAMES = 5;
 
 /**
+ * The shape of every name an assembly may use as a path segment.
+ */
+const SAFE_NAME = new RegExp(
+  [
+    '^',
+    '(@[a-z0-9._-]+\\/)?', // NPM namespace
+    '[a-z0-9_-]+', // identifier
+    '(\\.[a-z0-9_-]+)*', // additional identifiers, separated by dots
+    '$',
+  ].join(''),
+  'i',
+);
+
+/**
  * Validates that the names declared by an assembly cannot escape a directory
  * when used as path segments.
  *
@@ -57,7 +71,7 @@ export function validateTypeNames(assembly: any): void {
     const shown = problems.slice(0, MAX_REPORTED_NAMES);
     const hidden = problems.length - shown.length;
     throw new Error(
-      `Invalid assembly: ${problems.length} name(s) cannot safely be used as file names, because they contain ".." or "\\": ${shown.join(
+      `Invalid assembly: ${problems.length} name(s) cannot safely be used as file names, because they are not dotted identifiers (optionally prefixed with an npm scope): ${shown.join(
         '; ',
       )}${hidden > 0 ? `; and ${hidden} more` : ''}`,
     );
@@ -65,9 +79,7 @@ export function validateTypeNames(assembly: any): void {
 }
 
 /**
- * Checks whether a type name has `..` or `\` characters. `/` is legal in
- * some scenarios, so we don't look for it, if it is used illegally, it
- * should be found via the `..` check.
+ * Checks that a name is safe to use as a path segment.
  *
  * @param name the name to check; anything that is not a string is skipped
  * @param problems collects the offending name, if there is one
@@ -77,7 +89,7 @@ function validateName(name: unknown, problems: string[]): void {
     return;
   }
 
-  if (name.includes('..') || name.includes('\\')) {
+  if (!SAFE_NAME.test(name)) {
     problems.push(`${JSON.stringify(name)}`);
   }
 }
