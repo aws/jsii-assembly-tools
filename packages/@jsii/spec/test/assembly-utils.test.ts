@@ -286,6 +286,28 @@ describe(loadAssemblyFromBuffer, () => {
     }).toThrow(/Assembly file redirects to nonexistent file:/);
   });
 
+  test('rejects unsafe type names even when validation is disabled', () => {
+    const evil = {
+      ...TEST_ASSEMBLY,
+      types: {
+        'jsii-test-dep...Evil': {
+          assembly: 'jsii-test-dep',
+          fqn: 'jsii-test-dep../Evil',
+          name: 'Evil',
+          kind: 'class',
+        },
+      },
+    };
+
+    expect(() =>
+      loadAssemblyFromBuffer(
+        Buffer.from(JSON.stringify(evil)),
+        undefined,
+        false,
+      ),
+    ).toThrow(/cannot safely be used as file names/);
+  });
+
   test('follows multiple redirects', () => {
     const firstRedirect: AssemblyRedirect = {
       schema: 'jsii/file-redirect',

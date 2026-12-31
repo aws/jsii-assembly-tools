@@ -1,5 +1,6 @@
 import { Assembly } from './assembly';
 import { formatErrors } from './format-errors';
+import { validateTypeNames } from './validate-type-name';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
 export const schema = require('../schema/jsii-spec.schema.json');
@@ -20,5 +21,6 @@ export function validateAssembly(obj: any): Assembly {
       `Invalid assembly${descr}:\n * ${formatErrors(validateSchema.errors, 'assembly')}`,
     );
   }
+  validateTypeNames(obj);
   return obj;
 }

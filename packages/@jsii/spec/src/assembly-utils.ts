@@ -13,6 +13,7 @@ import {
   validateAssemblyRedirect,
 } from './redirect';
 import { validateAssembly } from './validate-assembly';
+import { validateTypeNames } from './validate-type-name';
 
 /**
  * Returns true if the SPEC_FILE_NAME_COMPRESSED file exists in the directory.
@@ -164,7 +165,14 @@ export function loadAssemblyFromBuffer(
     );
   }
 
-  return validate ? validateAssembly(contents) : contents;
+  if (validate) {
+    // `validateAssembly` checks the declared names itself.
+    return validateAssembly(contents);
+  }
+
+  // Always check type names
+  validateTypeNames(contents);
+  return contents;
 }
 
 /**
