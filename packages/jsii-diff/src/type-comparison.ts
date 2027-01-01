@@ -16,6 +16,7 @@ import { RecursionBreaker } from './util';
 import {
   validateBaseTypeAssignability,
   validateNotMadeAbstract,
+  validateInitializerNotHidden,
   validateSubclassableNotRemoved,
   validateNoNewAbstractMembers,
   subclassableType,
@@ -479,6 +480,7 @@ export class ComparableClassType extends ComparableReferenceType<reflect.ClassTy
     super.compare();
 
     validateNotMadeAbstract(this.oldType, this.newType, this.mismatches);
+    validateInitializerNotHidden(this.oldType, this.newType, this.mismatches);
 
     // JSII assembler has already taken care of inheritance here
     if (this.oldType.initializer && this.newType.initializer) {

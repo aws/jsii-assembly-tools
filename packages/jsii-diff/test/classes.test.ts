@@ -497,6 +497,82 @@ test('consider inherited constructor, the other way', () =>
 
 // ----------------------------------------------------------------------
 
+test.each(['', 'abstract '])(
+  'cannot make the constructor of a(n) %sclass private',
+  (abstract) =>
+    expectError(
+      /INITIALIZER testpkg.Henk.<initializer>: has been made private/,
+      `
+    export ${abstract}class Henk {
+      constructor() { }
+    }
+  `,
+      `
+    export ${abstract}class Henk {
+      private constructor() { }
+    }
+  `,
+    ),
+);
+
+// ----------------------------------------------------------------------
+
+test('cannot make a public constructor protected', () =>
+  expectError(
+    /INITIALIZER testpkg.Henk.<initializer>: changed from 'public' to 'protected'/,
+    `
+    export class Henk {
+      constructor() { }
+    }
+  `,
+    `
+    export class Henk {
+      protected constructor() { }
+    }
+  `,
+  ));
+
+// ----------------------------------------------------------------------
+
+test('can make the public constructor of an abstract class protected', () =>
+  expectNoError(
+    `
+    export abstract class Henk {
+      constructor() { }
+    }
+  `,
+    `
+    export abstract class Henk {
+      protected constructor() { }
+    }
+  `,
+  ));
+
+// ----------------------------------------------------------------------
+
+test.each([
+  ['private', 'private'],
+  ['private', 'protected'],
+  ['private', 'public'],
+  ['protected', 'protected'],
+  ['protected', 'public'],
+])('constructor can go from %s to %s', (before, after) =>
+  expectNoError(
+    `
+    export class Henk {
+      ${before} constructor() { }
+    }
+  `,
+    `
+    export class Henk {
+      ${after} constructor() { }
+    }
+  `,
+  ),
+);
+
+// ----------------------------------------------------------------------
+
 test('method can be moved to supertype', () =>
   expectNoError(
     `
